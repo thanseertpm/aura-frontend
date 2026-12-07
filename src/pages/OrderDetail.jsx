@@ -280,8 +280,16 @@ const OrderDetail = () => {
 
       await fetchOrder();
     } catch (error) {
+      console.error("Cancel Product Error:", error);
+
+      console.error("Status:", error?.response?.status);
+
+      console.error("Response:", error?.response?.data);
+
       showToast(
-        error?.response?.data?.message || "Unable to cancel this product.",
+        error?.response?.data?.message ||
+          error?.response?.data?.detail ||
+          "Unable to cancel this product.",
         "error",
       );
     } finally {
@@ -1265,8 +1273,6 @@ const OrderDetail = () => {
                                 : "Awaiting update"}
                             </p>
                           </div>
-
-
                         </div>
                       );
                     })}
