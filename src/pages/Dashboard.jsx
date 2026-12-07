@@ -1115,7 +1115,6 @@ function OrdersPanel({
                       <Package size={21} />
                     </div>
 
-                    <StatusBadge status={getStatus(order)} />
                   </div>
                 </div>
 

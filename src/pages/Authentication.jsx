@@ -535,7 +535,7 @@ export default function Authentication() {
                 type="submit"
                 disabled={loading}
               >
-                {loading ? "Please wait..." : "Sign In"}
+                {loading ? "Signing In..." : "Sign In"}
                 <ArrowRight size={17} />
               </button>
 
