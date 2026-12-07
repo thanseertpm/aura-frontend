@@ -907,6 +907,33 @@ const OrderDetail = () => {
                       </span>
                     )}
                   </div>
+                  {item.status === "cancelled" &&
+                    String(order.payment_method).toLowerCase() ===
+                      "prepaid" && (
+                      <div className="refund-notice">
+                        <div className="refund-notice__title">
+                          <CheckCircle size={20} />
+                          Product cancelled successfully
+                        </div>
+
+                        <p>
+                          Your refund will be credited to the following UPI ID
+                          within <strong>24 hours</strong>.
+                        </p>
+
+                        <div className="refund-upi">
+                          <span>Refund UPI ID</span>
+                          <strong>
+                            {item.refund_upi_id || "Not available"}
+                          </strong>
+                        </div>
+
+                        <p>
+                          If you do not receive your refund within 24 hours,
+                          please contact our support team.
+                        </p>
+                      </div>
+                    )}
 
                   {/* ITEM RETURN INFORMATION */}
 
@@ -1265,8 +1292,6 @@ const OrderDetail = () => {
                                 : "Awaiting update"}
                             </p>
                           </div>
-
-
                         </div>
                       );
                     })}
