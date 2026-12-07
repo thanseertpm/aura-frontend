@@ -16,7 +16,6 @@ import {
   Truck,
   X,
   XCircle,
-  CheckCircle,
 } from "lucide-react";
 
 import { useCallback, useEffect, useState } from "react";
@@ -909,32 +908,23 @@ const OrderDetail = () => {
                     )}
                   </div>
                   {item.status === "cancelled" &&
-                    String(order.payment_method).toLowerCase() ===
-                      "prepaid" && (
-                      <div className="refund-notice">
-                        <div className="refund-notice__title">
-                          <CheckCircle size={20} />
-                          Product cancelled successfully
-                        </div>
+  String(order.payment_method).toLowerCase() === "prepaid" && (
+    <div className="refund-notice">
+      
 
-                        <p>
-                          Your refund will be credited to the following UPI ID
-                          within <strong>24 hours</strong>.
-                        </p>
+      <p>
+        Your refund will be credited to the 
+        UPI ID within 24 hours.
+      </p>
 
-                        <div className="refund-upi">
-                          <span>Refund UPI ID</span>
-                          <strong>
-                            {item.refund_upi_id || "Not available"}
-                          </strong>
-                        </div>
 
-                        <p>
-                          If you do not receive your refund within 24 hours,
-                          please contact our support team.
-                        </p>
-                      </div>
-                    )}
+
+      <p>
+        If you do not receive your refund within 24 hours,
+        please contact our support team.
+      </p>
+    </div>
+  )}
 
                   {/* ITEM RETURN INFORMATION */}
 
@@ -1293,6 +1283,8 @@ const OrderDetail = () => {
                                 : "Awaiting update"}
                             </p>
                           </div>
+
+
                         </div>
                       );
                     })}
