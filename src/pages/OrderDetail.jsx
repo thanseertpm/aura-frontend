@@ -913,8 +913,8 @@ const OrderDetail = () => {
       
 
       <p>
-        Your refund will be credited to the 
-        UPI ID within 24 hours.
+        Your refund will be credited to
+        <span className="ml-1 underline">{item.refund_upi_id || "Not available"}</span> within 24 hours.
       </p>
 
 
@@ -923,6 +923,7 @@ const OrderDetail = () => {
         If you do not receive your refund within 24 hours,
         please contact our support team.
       </p>
+      
     </div>
   )}
 
