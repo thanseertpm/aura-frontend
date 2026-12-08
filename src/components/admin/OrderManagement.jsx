@@ -606,6 +606,7 @@ export default function OrderManagement() {
             <thead>
               <tr>
                 {[
+                  "Action",
                   "Order",
                   "Customer",
                   "Items",
@@ -613,7 +614,6 @@ export default function OrderManagement() {
                   "Payment",
                   "Status",
                   "Order Date",
-                  "Action",
                 ].map((heading) => (
                   <th key={heading} className={tableHeadClass}>
                     {heading}

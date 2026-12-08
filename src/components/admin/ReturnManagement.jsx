@@ -513,13 +513,13 @@ export default function ReturnManagement() {
               <thead className="bg-gray-50">
                 <tr>
                   {[
+                    "Action",
                     "Order / Item",
                     "Customer",
                     "Product",
                     "Return Reason",
                     "Requested On",
                     "Return Status",
-                    "Action",
                   ].map((heading) => (
                     <th
                       key={heading}
@@ -688,13 +688,13 @@ export default function ReturnManagement() {
               <thead className="bg-gray-50">
                 <tr>
                   {[
+                    "Action",
                     "Order / Item",
                     "Customer",
                     "Product",
                     "Cancelled On",
                     "Refund Amount",
                     "UPI ID",
-                    "Action",
                   ].map((heading) => (
                     <th
                       key={heading}
@@ -725,6 +725,16 @@ export default function ReturnManagement() {
                       key={item.id}
                       className="border-t border-gray-100 hover:bg-gray-50"
                     >
+                      <td className="px-4 py-4">
+                        <button
+                          type="button"
+                          onClick={() => openRefundDetails(item)}
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#e5dfd3] px-3 py-2 text-xs font-bold text-[#8c704d] hover:bg-[#f8f5ef]"
+                        >
+                          <Eye size={14} />
+                          View
+                        </button>
+                      </td>
                       <td className="whitespace-nowrap px-4 py-4">
                         <p className="text-sm font-semibold text-gray-900">
                           {item.order_number}
@@ -771,17 +781,6 @@ export default function ReturnManagement() {
                             UPI ID not provided
                           </span>
                         )}
-                      </td>
-
-                      <td className="px-4 py-4">
-                        <button
-                          type="button"
-                          onClick={() => openRefundDetails(item)}
-                          className="inline-flex items-center gap-2 rounded-lg border border-[#e5dfd3] px-3 py-2 text-xs font-bold text-[#8c704d] hover:bg-[#f8f5ef]"
-                        >
-                          <Eye size={14} />
-                          View
-                        </button>
                       </td>
                     </tr>
                   ))
