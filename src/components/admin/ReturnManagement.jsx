@@ -1,4 +1,3 @@
-
 import {
   AlertCircle,
   CheckCircle2,
@@ -33,12 +32,14 @@ const RETURN_FILTERS = [
   { label: "All Returns", value: "all" },
   { label: "Pending", value: "pending" },
   { label: "Approved", value: "approved" },
+  { label: "Completed", value: "completed" },
   { label: "Rejected", value: "rejected" },
 ];
 
 const returnStyles = {
   pending: "bg-amber-50 text-amber-700",
   approved: "bg-green-50 text-green-700",
+  completed: "bg-blue-50 text-blue-700",
   rejected: "bg-red-50 text-red-700",
 };
 
@@ -267,10 +268,7 @@ export default function ReturnManagement() {
 
     try {
       await api.patch(
-        RETURN_ENDPOINTS.manage(
-          selectedReturn.order_number,
-          selectedReturn.id,
-        ),
+        RETURN_ENDPOINTS.manage(selectedReturn.order_number, selectedReturn.id),
         {
           action,
           return_admin_note: adminNote,
@@ -293,11 +291,9 @@ export default function ReturnManagement() {
   // PAGINATION
   // --------------------------------------------------
 
-  const total =
-    activeTab === "returns" ? returnTotal : refundTotal;
+  const total = activeTab === "returns" ? returnTotal : refundTotal;
 
-  const page =
-    activeTab === "returns" ? returnPage : refundPage;
+  const page = activeTab === "returns" ? returnPage : refundPage;
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
@@ -339,10 +335,7 @@ export default function ReturnManagement() {
           disabled={loading}
           className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
         >
-          <RefreshCw
-            size={16}
-            className={loading ? "animate-spin" : ""}
-          />
+          <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           Refresh
         </button>
       </div>
@@ -429,10 +422,7 @@ export default function ReturnManagement() {
 
       {activeTab === "refunds" && (
         <div className="rounded-xl border border-gray-200 bg-white p-4">
-
-          <p className="mt-2 text-2xl font-bold text-gray-900">
-            {refundTotal}
-          </p>
+          <p className="mt-2 text-2xl font-bold text-gray-900">{refundTotal}</p>
 
           <p className="mt-1 text-xs text-gray-500">
             Cancelled items from paid prepaid orders.
@@ -513,13 +503,9 @@ export default function ReturnManagement() {
       {activeTab === "returns" && (
         <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-semibold text-gray-900">
-              Return Requests
-            </h2>
+            <h2 className="font-semibold text-gray-900">Return Requests</h2>
 
-            <p className="text-xs text-gray-500">
-              {returnTotal} requests
-            </p>
+            <p className="text-xs text-gray-500">{returnTotal} requests</p>
           </div>
 
           <div className="overflow-x-auto">
@@ -667,8 +653,8 @@ export default function ReturnManagement() {
               <button
                 type="button"
                 disabled={
-                  returnPage >= Math.max(1, Math.ceil(returnTotal / PAGE_SIZE)) ||
-                  loading
+                  returnPage >=
+                    Math.max(1, Math.ceil(returnTotal / PAGE_SIZE)) || loading
                 }
                 onClick={() =>
                   setReturnPage((current) =>
@@ -693,13 +679,9 @@ export default function ReturnManagement() {
       {activeTab === "refunds" && (
         <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-semibold text-gray-900">
-              Refund Requests
-            </h2>
+            <h2 className="font-semibold text-gray-900">Refund Requests</h2>
 
-            <p className="text-xs text-gray-500">
-              {refundTotal} requests
-            </p>
+            <p className="text-xs text-gray-500">{refundTotal} requests</p>
           </div>
 
           <div className="overflow-x-auto">
@@ -842,8 +824,8 @@ export default function ReturnManagement() {
               <button
                 type="button"
                 disabled={
-                  refundPage >= Math.max(1, Math.ceil(refundTotal / PAGE_SIZE)) ||
-                  loading
+                  refundPage >=
+                    Math.max(1, Math.ceil(refundTotal / PAGE_SIZE)) || loading
                 }
                 onClick={() =>
                   setRefundPage((current) =>
@@ -932,8 +914,7 @@ export default function ReturnManagement() {
                 </p>
 
                 <p className="mt-3 text-xs text-gray-500">
-                  Requested on:{" "}
-                  {formatDate(selectedReturn.return_requested_at)}
+                  Requested on: {formatDate(selectedReturn.return_requested_at)}
                 </p>
 
                 {selectedReturn.return_reason_proof && (
@@ -1078,10 +1059,7 @@ export default function ReturnManagement() {
                       className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-green-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-green-800 disabled:opacity-50"
                     >
                       {saving ? (
-                        <LoaderCircle
-                          size={15}
-                          className="animate-spin"
-                        />
+                        <LoaderCircle size={15} className="animate-spin" />
                       ) : (
                         <CheckCircle2 size={15} />
                       )}
@@ -1099,10 +1077,7 @@ export default function ReturnManagement() {
                       className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#8c704d] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#765d3e] disabled:opacity-50"
                     >
                       {saving ? (
-                        <LoaderCircle
-                          size={15}
-                          className="animate-spin"
-                        />
+                        <LoaderCircle size={15} className="animate-spin" />
                       ) : (
                         <Package size={15} />
                       )}
@@ -1254,8 +1229,8 @@ export default function ReturnManagement() {
 
               <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800">
                 This request is listed because the item belongs to a paid
-                prepaid order. Its appearance here does not mean the refund
-                has been processed.
+                prepaid order. Its appearance here does not mean the refund has
+                been processed.
               </div>
             </div>
 

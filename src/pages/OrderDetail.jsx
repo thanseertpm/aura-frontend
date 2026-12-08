@@ -907,29 +907,71 @@ const OrderDetail = () => {
                       </span>
                     )}
                   </div>
-                  {item.status === "cancelled" &&
-  String(order.payment_method).toLowerCase() === "prepaid" && (
-    <div className="refund-notice">
-      
+                  {item.status === "cancelled" && isPrepaidOrder(order) && (
+                    <div className="rounded-lg border border-green-200 bg-green-50 p-4">
+                      <div className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
 
-      <p>
-        Your refund will be credited to
-        <span className="ml-1 underline">{item.refund_upi_id || "Not available"}</span> within 24 hours.
-      </p>
+                        <div className="space-y-1">
+                          <p className="text-sm font-semibold text-green-800">
+                            Refund Information
+                          </p>
 
+                          <p className="text-sm text-green-700">
+                            Your prepaid cancellation refund of{" "}
+                            <span className="font-bold">
+                              {formatPrice(item.line_total)}
+                            </span>{" "}
+                            will be credited to your UPI ID{" "}
+                            <span className="font-semibold underline">
+                              {item.refund_upi_id || "Not available"}
+                            </span>{" "}
+                            within 24 hours.
+                          </p>
 
-
-      <p>
-        If you do not receive your refund within 24 hours,
-        please contact our support team.
-      </p>
-      
-    </div>
-  )}
+                          <p className="text-xs text-green-700">
+                            If you do not receive your refund within 24 hours,
+                            please contact our support team.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {/* ITEM RETURN INFORMATION */}
 
-                  {item.return_status && item.return_status !== "none" && (
+                  {item.status === "returned" && isPrepaidOrder(order) ? (
+                    // Show only refund information after the item is returned
+                    <div className="rounded-lg border border-green-200 bg-green-50 p-4">
+                      <div className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
+
+                        <div className="space-y-1">
+                          <p className="text-sm font-semibold text-green-800">
+                            Return Refund Information
+                          </p>
+
+                          <p className="text-sm text-green-700">
+                            Your return refund of{" "}
+                            <span className="font-bold">
+                              {formatPrice(item.line_total)}
+                            </span>{" "}
+                            will be credited to your UPI ID{" "}
+                            <span className="font-semibold underline">
+                              {item.refund_upi_id || "Not available"}
+                            </span>{" "}
+                            within 24 hours.
+                          </p>
+
+                          <p className="text-xs text-green-700">
+                            If you do not receive your refund within 24 hours,
+                            please contact our support team.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ) : item.return_status && item.return_status !== "none" ? (
+                    // Show normal return information before completion
                     <div className="rounded-lg border border-gray-100 bg-gray-50 p-4">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <h4 className="text-sm font-semibold text-gray-800">
@@ -946,7 +988,6 @@ const OrderDetail = () => {
                       {item.return_requested_at && (
                         <div className="mb-2 flex justify-between gap-3 text-xs">
                           <span className="text-gray-500">Requested On</span>
-
                           <span className="text-right text-gray-800">
                             {formatDate(item.return_requested_at)}
                           </span>
@@ -958,7 +999,6 @@ const OrderDetail = () => {
                           <p className="mb-1 text-xs font-medium text-gray-500">
                             Your Reason
                           </p>
-
                           <p className="text-sm text-gray-700">
                             {item.return_reason}
                           </p>
@@ -970,7 +1010,6 @@ const OrderDetail = () => {
                           <p className="mb-1 text-xs font-semibold text-gray-700">
                             Admin Response
                           </p>
-
                           <p className="text-sm text-gray-600">
                             {item.return_admin_note}
                           </p>
@@ -998,7 +1037,7 @@ const OrderDetail = () => {
                         </p>
                       )}
                     </div>
-                  )}
+                  ) : null}
                 </div>
               ))
             )}
@@ -1284,8 +1323,6 @@ const OrderDetail = () => {
                                 : "Awaiting update"}
                             </p>
                           </div>
-
-
                         </div>
                       );
                     })}
